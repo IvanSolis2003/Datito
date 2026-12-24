@@ -4,14 +4,16 @@ import type { ReactNode } from "react";
 import { Encabezado } from "../componentes/Encabezado.tsx";
 import { LlamadoIasmtech } from "../componentes/LlamadoIasmtech.tsx";
 import { Pie } from "../componentes/Pie.tsx";
+import { NOMBRE_SITIO, SITIO, TIENE_DOMINIO } from "../seo/sitio.ts";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--fuente-texto" });
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--fuente-titulo" });
 
 export const metadata: Metadata = {
-  title: { default: "Datito: cálculos y datos de Chile", template: "%s | Datito" },
-  description: "Cálculos y datos de Chile, gratis, sin registro y con la fuente de cada resultado.",
+  metadataBase: SITIO,
+  title: { default: NOMBRE_SITIO, template: `%s | ${NOMBRE_SITIO}` },
+  ...(!TIENE_DOMINIO && { robots: { index: false, follow: false } }),
 };
 
 export default function DisenoRaiz({ children }: { children: ReactNode }) {

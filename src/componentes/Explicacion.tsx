@@ -1,11 +1,15 @@
+import type { Ruta } from "../seo/paginas.ts";
 import { Fuentes, type Fuente } from "./Fuentes.tsx";
+import { Relacionadas } from "./Relacionadas.tsx";
 
 export function Explicacion({
+  ruta,
   titulo = "Cómo leer el resultado",
   trasComplemento = false,
   notas,
   fuentes,
 }: {
+  ruta: Ruta;
   titulo?: string;
   trasComplemento?: boolean;
   notas: readonly { titulo: string; texto: string }[];
@@ -23,6 +27,7 @@ export function Explicacion({
             </div>
           ))}
           <Fuentes fuentes={fuentes} />
+          <Relacionadas ruta={ruta} />
         </div>
       </div>
     </div>
