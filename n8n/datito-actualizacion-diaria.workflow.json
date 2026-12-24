@@ -1,0 +1,66 @@
+{
+  "name": "Datito - Actualización diaria",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "10 9 * * *"
+            }
+          ]
+        }
+      },
+      "id": "3e2797e8-4418-5a2e-a76b-9a1d7015dbd1",
+      "name": "Todos los días 09:10",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "REEMPLAZAR_CON_DEPLOY_HOOK",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "415c9187-31aa-5631-96ee-097936f9872e",
+      "name": "Volver a construir el sitio",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        300
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    }
+  ],
+  "connections": {
+    "Todos los días 09:10": {
+      "main": [
+        [
+          {
+            "node": "Volver a construir el sitio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Santiago",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "all"
+  },
+  "pinData": {},
+  "active": false
+}

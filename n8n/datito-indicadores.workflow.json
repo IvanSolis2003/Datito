@@ -1,0 +1,203 @@
+{
+  "name": "Datito - Indicadores",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "datito-indicadores",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "bea2a5fa-fb7f-5da6-a2d9-bbfaf9245550",
+      "name": "Webhook indicadores",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "618bace9-854e-531b-ab1f-3de2d194fb1a",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REEMPLAZAR",
+          "name": "Datito - header secreto"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4842c675-a5ea-5830-aae1-b6221d14216d",
+              "name": "codigos",
+              "value": "={{ ['uf', 'dolar', 'euro', 'utm', 'ipc'] }}",
+              "type": "array"
+            },
+            {
+              "id": "89a11a0c-d4b2-59da-bae9-2e9f2ac57d74",
+              "name": "fecha",
+              "type": "string",
+              "value": "={{ /^\\d{4}-\\d{2}-\\d{2}$/.test($json.query?.fecha ?? '') ? $json.query.fecha : '' }}"
+            },
+            {
+              "id": "486987b0-0d6b-52aa-9e4b-fbfa8188b23b",
+              "name": "fecha_invalida",
+              "type": "boolean",
+              "value": "={{ !!$json.query?.fecha && !/^\\d{4}-\\d{2}-\\d{2}$/.test($json.query.fecha) }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "38a51185-bd44-5b29-8eb3-079aa04bc176",
+      "name": "Lista de indicadores",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "codigos",
+        "options": {}
+      },
+      "id": "8f665243-5f6f-50e6-a989-d4b69c76a452",
+      "name": "Separar indicadores",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "url": "=http://chile-mcp:8080/v1/indicadores/{{ $json.codigos }}{{ $('Lista de indicadores').first().json.fecha ? '?fecha=' + $('Lista de indicadores').first().json.fecha : '' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 8000
+        }
+      },
+      "id": "80990874-f482-555e-88a4-e239efb179a5",
+      "name": "Consultar chile-mcp",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        300
+      ],
+      "onError": "continueRegularOutput",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 1000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REEMPLAZAR",
+          "name": "chile-mcp - Bearer"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "id": "3e9a7761-ad0f-5e85-a1b5-9d5fa2e80880",
+      "name": "Juntar resultados",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        880,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $('Lista de indicadores').first().json.fecha_invalida ? { codigo: 'PARAMETRO_INVALIDO', mensaje: 'La fecha debe tener el formato AAAA-MM-DD' } : { indicadores: $json.data.filter((d) => d.indicador && d.valor && d.fecha_vigencia).map((d) => ({ indicador: d.indicador, valor: d.valor, unidad: d.unidad, fecha_vigencia: d.fecha_vigencia, fuente: d.fuente, dato_en_cache: d.dato_en_cache === true, aviso: d.aviso ?? null })) } }}",
+        "options": {
+          "responseCode": "={{ $('Lista de indicadores').first().json.fecha_invalida ? 400 : ($json.data.some((d) => d.indicador && d.valor) ? 200 : 503) }}"
+        }
+      },
+      "id": "ce4b8db0-4172-5d10-bd73-a9cfd9b83b3f",
+      "name": "Responder",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook indicadores": {
+      "main": [
+        [
+          {
+            "node": "Lista de indicadores",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lista de indicadores": {
+      "main": [
+        [
+          {
+            "node": "Separar indicadores",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Separar indicadores": {
+      "main": [
+        [
+          {
+            "node": "Consultar chile-mcp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar chile-mcp": {
+      "main": [
+        [
+          {
+            "node": "Juntar resultados",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Juntar resultados": {
+      "main": [
+        [
+          {
+            "node": "Responder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Santiago",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "all",
+    "executionTimeout": 28
+  },
+  "pinData": {},
+  "active": false
+}
