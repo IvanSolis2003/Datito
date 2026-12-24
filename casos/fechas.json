@@ -1,0 +1,19 @@
+[
+  {"funcion":"motivoInhabil","entrada":{"fecha":"2026-12-12","sabadoHabil":false},"esperado":"fin de semana"},
+  {"funcion":"motivoInhabil","entrada":{"fecha":"2026-12-12","sabadoHabil":true},"esperado":null},
+  {"funcion":"motivoInhabil","entrada":{"fecha":"2027-09-19","sabadoHabil":false},"esperado":"feriado"},
+  {"funcion":"sumarHabiles","entrada":{"fecha":"2026-12-07","dias":1,"sabadoHabil":false},"esperado":"2026-12-09"},
+  {"funcion":"sumarHabiles","entrada":{"fecha":"2026-09-17","dias":1,"sabadoHabil":false},"esperado":"2026-09-21"},
+  {"funcion":"sumarHabiles","entrada":{"fecha":"2027-09-16","dias":1,"sabadoHabil":true},"esperado":"2027-09-20"},
+  {"funcion":"sumarHabiles","entrada":{"fecha":"2026-12-31","dias":1,"sabadoHabil":false},"esperado":"2027-01-04"},
+  {"funcion":"sumarHabiles","entrada":{"fecha":"2026-12-31","dias":1,"sabadoHabil":true},"esperado":"2027-01-02"},
+  {"funcion":"sumarHabiles","entrada":{"fecha":"2027-01-04","dias":-1,"sabadoHabil":false},"esperado":"2026-12-31"},
+  {"funcion":"sumarHabiles","entrada":{"fecha":"2026-12-09","dias":-2,"sabadoHabil":false},"esperado":"2026-12-04"},
+  {"funcion":"sumarHabiles","entrada":{"fecha":"2026-12-13","dias":0,"sabadoHabil":false},"esperado":"2026-12-13"},
+  {"funcion":"sumarHabiles","entrada":{"fecha":"2027-12-30","dias":5,"sabadoHabil":false},"error":"No hay feriados cargados para 2028. Hay datos de 2026 y 2027."},
+  {"funcion":"sumarHabiles","entrada":{"fecha":"2026-01-02","dias":-5,"sabadoHabil":false},"error":"No hay feriados cargados para 2025. Hay datos de 2026 y 2027."},
+  {"funcion":"consultarFeriado","entrada":{"fecha":"2025-12-25"},"error":"No hay feriados cargados para 2025. Hay datos de 2026 y 2027."},
+  {"funcion":"leerFecha","entrada":{"fecha":"2026-02-30"},"error":"Elige una fecha válida."},
+  {"funcion":"consultarFeriado","entrada":{"fecha":"2026-12-25"},"esperado":{"valor":"Navidad"}},
+  {"funcion":"consultarFeriado","entrada":{"fecha":"2026-12-09"},"esperado":{"valor":"No es feriado"}}
+]

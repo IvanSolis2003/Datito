@@ -1,0 +1,15 @@
+[
+  {"funcion":"montoEnPalabras","entrada":{"monto":1},"esperado":{"valor":"Un peso"}},
+  {"funcion":"montoEnPalabras","entrada":{"monto":21},"esperado":{"valor":"Veintiún pesos"}},
+  {"funcion":"montoEnPalabras","entrada":{"monto":100},"esperado":{"valor":"Cien pesos"}},
+  {"funcion":"montoEnPalabras","entrada":{"monto":101},"esperado":{"valor":"Ciento un pesos"}},
+  {"funcion":"montoEnPalabras","entrada":{"monto":1000},"esperado":{"valor":"Mil pesos"}},
+  {"funcion":"montoEnPalabras","entrada":{"monto":21000},"esperado":{"valor":"Veintiún mil pesos"}},
+  {"funcion":"montoEnPalabras","entrada":{"monto":31001},"esperado":{"valor":"Treinta y un mil un pesos"}},
+  {"funcion":"montoEnPalabras","entrada":{"monto":800000},"esperado":{"valor":"Ochocientos mil pesos"}},
+  {"funcion":"montoEnPalabras","entrada":{"monto":1000000},"esperado":{"valor":"Un millón de pesos"}},
+  {"funcion":"montoEnPalabras","entrada":{"monto":1521000},"esperado":{"valor":"Un millón quinientos veintiún mil pesos"}},
+  {"funcion":"montoEnPalabras","entrada":{"monto":21000000},"esperado":{"valor":"Veintiún millones de pesos"}},
+  {"funcion":"montoEnPalabras","entrada":{"monto":1000000000},"esperado":{"valor":"Mil millones de pesos"}},
+  {"funcion":"montoEnPalabras","entrada":{"monto":2001000001},"esperado":{"valor":"Dos mil un millones un pesos"}}
+]

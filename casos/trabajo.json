@@ -1,0 +1,8 @@
+[
+  {"funcion":"calcularHorasExtras","entrada":{"sueldo":800000,"horas":10,"recargo":50,"fecha":"2026-12-24"},"esperado":{"valor":"$66.667"}},
+  {"funcion":"calcularHonorarios","entrada":{"monto":800000,"tipo":"bruto","fecha":"2026-12-31"},"esperado":{"valor":"$678.000"}},
+  {"funcion":"calcularHonorarios","entrada":{"monto":800000,"tipo":"bruto","fecha":"2027-01-01"},"esperado":{"valor":"$672.000"}},
+  {"funcion":"calcularHonorarios","entrada":{"monto":800000,"tipo":"liquido","fecha":"2027-01-01"},"esperado":{"valor":"$952.381"}},
+  {"funcion":"calcularGratificacion","entrada":{"remuneracion":800000,"anio":2026},"esperado":{"valor":"$200.000"}},
+  {"funcion":"calcularGratificacion","entrada":{"remuneracion":1000000,"anio":2026},"esperado":{"valor":"$219.115"}}
+]
