@@ -22,3 +22,5 @@ jobs:
       - run: npm run tipos
       - run: npm test
       - run: npm run build
+        env:
+          INDICADORES_DE_EJEMPLO: si

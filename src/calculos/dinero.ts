@@ -10,13 +10,20 @@ export interface Indicador {
   valor: number;
   fecha: string;
   nombre: string;
+  aviso?: string;
 }
 
-export type Indicadores = Readonly<Record<CodigoIndicador, Indicador>>;
+export type Indicadores = Readonly<Partial<Record<CodigoIndicador, Indicador>>>;
 
 export interface MesIpc {
   mes: string;
   indice: number;
+}
+
+function exigirIndicador(unidad: Exclude<Unidad, "CLP">, indicadores: Indicadores): Indicador {
+  const indicador = indicadores[unidad];
+  if (!indicador) throw new ErrorCalculo(`No hay un valor de ${unidad} para la fecha elegida.`);
+  return indicador;
 }
 
 function conUnidad(numero: number, unidad: Unidad): string {
@@ -31,7 +38,7 @@ export function convertirMonto(
   indicadores: Indicadores,
 ): Resultado {
   if (!(monto >= 0)) throw new ErrorCalculo("Ingresa un monto válido.");
-  const factor = (unidad: Unidad) => (unidad === "CLP" ? 1 : indicadores[unidad].valor);
+  const factor = (unidad: Unidad) => (unidad === "CLP" ? 1 : exigirIndicador(unidad, indicadores).valor);
   const convertido = Math.round(((monto * factor(de)) / factor(a)) * 1e6) / 1e6;
   const usadas = [...new Set([de, a])].filter((unidad) => unidad !== "CLP");
   return {
@@ -39,7 +46,7 @@ export function convertirMonto(
     filas: [
       fila("Monto", "", conUnidad(monto, de)),
       ...usadas.map((unidad) => {
-        const { nombre, fecha, valor } = indicadores[unidad];
+        const { nombre, fecha, valor } = exigirIndicador(unidad, indicadores);
         return fila(
           nombre,
           `vigente al ${fechaCorta(leerFecha(fecha))}`,

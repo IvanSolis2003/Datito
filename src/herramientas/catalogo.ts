@@ -24,6 +24,20 @@ export const HERRAMIENTAS: readonly Herramienta[] = [
     claves: "sobretiempo recargo sueldo",
   },
   {
+    ruta: "/indicadores",
+    seccion: "Dinero",
+    nombre: "Indicadores",
+    resumen: "UF, UTM, dólar, euro e IPC",
+    claves: "valor uf hoy utm dolar euro ipc",
+  },
+  {
+    ruta: "/convertir-uf",
+    seccion: "Dinero",
+    nombre: "Conversor",
+    resumen: "Entre pesos, UF, UTM, dólares y euros",
+    claves: "uf a pesos dolar utm cambio moneda",
+  },
+  {
     ruta: "/reajuste-ipc",
     seccion: "Dinero",
     nombre: "Reajuste por IPC",

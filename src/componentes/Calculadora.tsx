@@ -25,10 +25,12 @@ function resolver(
 export function Calculadora({
   definicion,
   hoy,
+  trasFormulario,
   children,
 }: {
   definicion: Definicion;
   hoy: string;
+  trasFormulario?: ReactNode;
   children: ReactNode;
 }) {
   const [valores, setValores] = useState<Valores>(() =>
@@ -36,7 +38,7 @@ export function Calculadora({
   );
   const [mensaje, setMensaje] = useState("");
   const { resultado, error } = resolver(definicion, valores, hoy);
-  const { Complemento, evento } = definicion;
+  const { Complemento, evento, accion } = definicion;
 
   const cambiar = (id: string, valor: string) => {
     setValores((anteriores) => ({ ...anteriores, [id]: valor }));
@@ -79,8 +81,23 @@ export function Calculadora({
               {definicion.campos.map((campo) => (
                 <CampoFormulario key={campo.id} campo={campo} valores={valores} alCambiar={cambiar} />
               ))}
+              {accion && (
+                <div>
+                  <button
+                    className="boton boton-alterno"
+                    type="button"
+                    onClick={() => {
+                      setValores(accion.aplicar);
+                      setMensaje("");
+                    }}
+                  >
+                    {accion.texto}
+                  </button>
+                </div>
+              )}
               {definicion.nota && <small className="text-sm">{definicion.nota}</small>}
             </form>
+            {trasFormulario}
             <noscript>
               <p className="mt-5 font-semibold">
                 La boleta muestra un ejemplo ya calculado. Para usar tus datos, activa JavaScript.
