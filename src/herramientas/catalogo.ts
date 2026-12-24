@@ -1,0 +1,52 @@
+export type Seccion = "Trabajo" | "Dinero" | "Fechas";
+
+export interface Herramienta {
+  ruta: string;
+  seccion: Seccion;
+  nombre: string;
+  resumen: string;
+  claves: string;
+}
+
+export const HERRAMIENTAS: readonly Herramienta[] = [
+  {
+    ruta: "/honorarios",
+    seccion: "Trabajo",
+    nombre: "Boleta de honorarios",
+    resumen: "Retención y líquido, desde el bruto o al revés",
+    claves: "retencion sii bruto liquido",
+  },
+  {
+    ruta: "/horas-extras",
+    seccion: "Trabajo",
+    nombre: "Horas extras",
+    resumen: "Valor de la hora y total, con jornada de 42 horas",
+    claves: "sobretiempo recargo sueldo",
+  },
+  {
+    ruta: "/reajuste-ipc",
+    seccion: "Dinero",
+    nombre: "Reajuste por IPC",
+    resumen: "Arriendos, sueldos y contratos en pesos",
+    claves: "arriendo inflacion reajustar",
+  },
+  {
+    ruta: "/feriados",
+    seccion: "Fechas",
+    nombre: "Feriados",
+    resumen: "Consulta una fecha o revisa 2026 y 2027",
+    claves: "calendario irrenunciable fin de semana largo",
+  },
+  {
+    ruta: "/dias-habiles",
+    seccion: "Fechas",
+    nombre: "Días hábiles",
+    resumen: "Revisa una fecha o suma y resta días",
+    claves: "plazo vencimiento sumar contar",
+  },
+];
+
+export const SECCIONES: readonly Seccion[] = ["Trabajo", "Dinero", "Fechas"];
+
+export const herramientasDe = (seccion: Seccion): Herramienta[] =>
+  HERRAMIENTAS.filter((herramienta) => herramienta.seccion === seccion);
