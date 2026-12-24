@@ -1,7 +1,9 @@
+import type { Ruta } from "../seo/paginas.ts";
+
 export type Seccion = "Trabajo" | "Dinero" | "Fechas";
 
 export interface Herramienta {
-  ruta: string;
+  ruta: Ruta;
   seccion: Seccion;
   nombre: string;
   resumen: string;
@@ -64,3 +66,6 @@ export const SECCIONES: readonly Seccion[] = ["Trabajo", "Dinero", "Fechas"];
 
 export const herramientasDe = (seccion: Seccion): Herramienta[] =>
   HERRAMIENTAS.filter((herramienta) => herramienta.seccion === seccion);
+
+export const herramientaDe = (ruta: Ruta): Herramienta =>
+  HERRAMIENTAS.find((herramienta) => herramienta.ruta === ruta)!;
