@@ -37,6 +37,14 @@ export function CampoFormulario({
         {etiqueta}
       </label>
       {campo.tipo === "pesos" && <CampoPesos {...{ id, valor, descripcion }} alCambiar={cambiar} />}
+      {campo.tipo === "decimal" && (
+        <input
+          {...comunes}
+          inputMode="decimal"
+          autoComplete="off"
+          onChange={(e) => cambiar(e.target.value)}
+        />
+      )}
       {campo.tipo === "numero" && (
         <input
           {...comunes}

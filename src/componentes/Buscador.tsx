@@ -24,7 +24,7 @@ export function Buscador() {
         id="buscar"
         type="search"
         autoComplete="off"
-        placeholder="Busca: boleta, feriado, plazo"
+        placeholder="Busca: boleta, UF, feriado, plazo"
         className="mt-5 min-h-[50px] w-full max-w-[460px] rounded-md border-2 border-enlace bg-fondo px-3.5 py-2.5 text-[17px] font-medium placeholder:text-suave"
         value={consulta}
         onChange={(e) => setConsulta(e.target.value)}

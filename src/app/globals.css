@@ -248,6 +248,17 @@
     border-color: var(--color-naranjo);
   }
 
+  .panel-indicadores {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .panel-indicadores li + li {
+    padding-left: 16px;
+    border-left: 1px solid var(--color-linea);
+  }
+
   .tabla {
     width: 100%;
     margin-top: 20px;
@@ -310,6 +321,17 @@
   .lista-feriados:has(input[value="2026"]:checked) [data-anio]:not([data-anio="2026"]),
   .lista-feriados:has(input[value="2027"]:checked) [data-anio]:not([data-anio="2027"]) {
     display: none;
+  }
+
+  @media (max-width: 860px) {
+    .panel-indicadores {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .panel-indicadores li + li {
+      padding-left: 0;
+      border: 0;
+    }
   }
 
   @media (max-width: 760px) {

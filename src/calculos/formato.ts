@@ -22,3 +22,9 @@ export function cantidad(numero: number): string {
 export function plural(numero: number, singular: string, varios: string): string {
   return `${cantidad(numero)} ${numero === 1 ? singular : varios}`;
 }
+
+export function leerDecimal(texto: string): number {
+  const limpio = texto.trim();
+  if (!/^(\d+|\d{1,3}(\.\d{3})+)(,\d+)?$/.test(limpio)) return NaN;
+  return Number(limpio.replace(/\./g, "").replace(",", "."));
+}

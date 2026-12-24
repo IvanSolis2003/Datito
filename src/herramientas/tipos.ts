@@ -18,7 +18,7 @@ interface CampoBase {
 }
 
 export type Campo =
-  | (CampoBase & { tipo: "pesos" })
+  | (CampoBase & { tipo: "pesos" | "decimal" })
   | (CampoBase & { tipo: "numero"; min: number; max: number; paso: number })
   | (CampoBase & { tipo: "fecha"; min: string; max: string })
   | (CampoBase & { tipo: "seleccion"; opciones: readonly Opcion[] })
@@ -28,6 +28,7 @@ export interface Definicion {
   id: string;
   campos: readonly Campo[];
   nota?: string;
+  accion?: { texto: string; aplicar: (valores: Valores) => Valores };
   calcular: (valores: Valores, hoy: string) => Resultado;
   evento?: (resultado: Resultado) => string;
   Complemento?: ComponentType<{ valores: Valores }>;
