@@ -1,0 +1,9 @@
+[
+  {"funcion":"calcularPermiso","entrada":{"tasacion":3487600,"anio":2026},"esperado":{"valor":"$34.876"}},
+  {"funcion":"calcularPermiso","entrada":{"tasacion":1000000,"anio":2026},"esperado":{"valor":"$34.876"}},
+  {"funcion":"calcularPermiso","entrada":{"tasacion":4185060,"anio":2026},"esperado":{"valor":"$41.851"}},
+  {"funcion":"calcularPermiso","entrada":{"tasacion":34875500,"anio":2026},"esperado":{"valor":"$1.129.966"}},
+  {"funcion":"calcularRevisionTecnica","entrada":{"digito":9,"hoy":"2026-12-24"},"esperado":{"valor":"enero de 2027"}},
+  {"funcion":"calcularRevisionTecnica","entrada":{"digito":8,"hoy":"2026-11-24"},"esperado":{"valor":"noviembre de 2026"}},
+  {"funcion":"convertirMulta","entrada":{"multa":1.5},"esperado":{"valor":"$109.203"}}
+]

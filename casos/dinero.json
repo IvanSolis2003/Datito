@@ -1,0 +1,8 @@
+[
+  {"funcion":"reajustarPorIpc","entrada":{"monto":500000,"desde":"nov 2025","hasta":"nov 2026"},"esperado":{"valor":"$524.000"}},
+  {"funcion":"convertirMonto","entrada":{"monto":100000,"de":"CLP","a":"UF"},"esperado":{"valor":"2,4026 UF"}},
+  {"funcion":"convertirMonto","entrada":{"monto":10,"de":"UF","a":"CLP"},"esperado":{"valor":"$416.222"}},
+  {"funcion":"convertirMonto","entrada":{"monto":100,"de":"USD","a":"EUR"},"esperado":{"valor":"93,69 EUR"}},
+  {"funcion":"convertirMonto","entrada":{"monto":10,"de":"UF","a":"UF"},"esperado":{"valor":"10 UF"}},
+  {"funcion":"convertirMonto","entrada":{"monto":1000,"de":"USD","a":"USD"},"esperado":{"valor":"1.000,00 USD"}}
+]

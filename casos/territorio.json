@@ -1,0 +1,20 @@
+[
+  {"funcion":"primeraComuna","entrada":{"texto":"Valparaiso"},"esperado":{"nombre":"Valparaíso","cercania":0}},
+  {"funcion":"primeraComuna","entrada":{"texto":"  viña   DEL mar "},"esperado":{"nombre":"Viña del Mar","cercania":0}},
+  {"funcion":"primeraComuna","entrada":{"texto":"NUNOA"},"esperado":{"nombre":"Ñuñoa","cercania":0}},
+  {"funcion":"primeraComuna","entrada":{"texto":"Concepcio\u0301n"},"esperado":{"nombre":"Concepción","cercania":0}},
+  {"funcion":"primeraComuna","entrada":{"texto":"Conception"},"esperado":{"nombre":"Concepción","cercania":1}},
+  {"funcion":"primeraComuna","entrada":{"texto":"Rancaga"},"esperado":{"nombre":"Rancagua","cercania":1}},
+  {"funcion":"primeraComuna","entrada":{"texto":"Temucoo"},"esperado":{"nombre":"Temuco","cercania":1}},
+  {"funcion":"primeraComuna","entrada":{"texto":"La Calera"},"esperado":{"nombre":"Calera","cercania":0}},
+  {"funcion":"primeraComuna","entrada":{"texto":"llay llay"},"esperado":{"nombre":"Llaillay","cercania":0}},
+  {"funcion":"primeraComuna","entrada":{"texto":"Marchigue"},"esperado":{"nombre":"Marchihue","cercania":0}},
+  {"funcion":"buscarComuna","entrada":{"texto":"San Pedro"},"esperado":[["San Pedro",0],["San Pedro de Atacama",2],["San Pedro de la Paz",2]]},
+  {"funcion":"buscarComuna","entrada":{"texto":"Springfield"},"esperado":[]},
+  {"funcion":"buscarComuna","entrada":{"texto":""},"esperado":[]},
+  {"funcion":"buscarComuna","entrada":{"texto":"   "},"esperado":[]},
+  {"funcion":"buscarComuna","entrada":{"texto":"de"},"esperado":[]},
+  {"funcion":"buscarComuna","entrada":{"texto":"x"},"esperado":[]},
+  {"funcion":"buscarComuna","entrada":{"texto":"Rancg"},"esperado":[]},
+  {"funcion":"contarComunas","entrada":{"regiones":["07","13","06","14","09","11"]},"esperado":[30,52,33,12,32,10]}
+]
