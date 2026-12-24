@@ -1,0 +1,16 @@
+/node_modules
+/.next/
+/out/
+/coverage
+/.wrangler/
+.env*
+!.env.example
+.dev.vars*
+*.pem
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+npm-debug.log*
+/referencia/
+/privado/
+CLAUDE.local.md
