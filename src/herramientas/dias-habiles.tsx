@@ -10,6 +10,7 @@ const soloRevisar = (valores: Valores) => texto(valores, "accion") === "revisar"
 
 const DEFINICION: Definicion = {
   id: "dias-habiles",
+  ruta: "/dias-habiles",
   campos: [
     {
       id: "accion",

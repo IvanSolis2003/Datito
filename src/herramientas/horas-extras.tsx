@@ -8,6 +8,7 @@ import { numero, type Definicion } from "./tipos.ts";
 
 const DEFINICION: Definicion = {
   id: "horas-extras",
+  ruta: "/horas-extras",
   campos: [
     {
       id: "sueldo",

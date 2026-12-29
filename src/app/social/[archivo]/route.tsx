@@ -1,22 +1,22 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { INICIO, PAGINAS, RUTAS } from "../../../seo/paginas.ts";
+import { paginaDe, RUTAS, RUTAS_INFORMATIVAS } from "../../../seo/paginas.ts";
 import { imagenDe, NOMBRE_SITIO } from "../../../seo/sitio.ts";
 
 export const dynamic = "force-static";
 export const dynamicParams = false;
 
+const TODAS = ["/", ...RUTAS, ...RUTAS_INFORMATIVAS];
 const nombreDeArchivo = (ruta: string) => imagenDe(ruta).split("/").at(-1)!;
 
 export function generateStaticParams() {
-  return ["/", ...RUTAS].map((ruta) => ({ archivo: nombreDeArchivo(ruta) }));
+  return TODAS.map((ruta) => ({ archivo: nombreDeArchivo(ruta) }));
 }
 
 export async function GET(_: Request, { params }: { params: Promise<{ archivo: string }> }) {
   const { archivo } = await params;
-  const ruta = RUTAS.find((candidata) => nombreDeArchivo(candidata) === archivo);
-  const { encabezado } = ruta ? PAGINAS[ruta] : INICIO;
+  const { encabezado } = paginaDe(TODAS.find((ruta) => nombreDeArchivo(ruta) === archivo)!);
   const fuente = await readFile(join(process.cwd(), "src/fuentes-tipograficas/SpaceGrotesk-Bold.ttf"));
   return new ImageResponse(
     (

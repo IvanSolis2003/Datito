@@ -10,6 +10,7 @@ const MESES = SERIE_IPC.map(({ mes }) => ({ valor: mes, texto: mes }));
 
 const DEFINICION: Definicion = {
   id: "reajuste-ipc",
+  ruta: "/reajuste-ipc",
   campos: [
     { id: "monto", etiqueta: "Monto actual", tipo: "pesos", inicial: "500000" },
     {

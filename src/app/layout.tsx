@@ -3,6 +3,7 @@ import { Inter, Space_Grotesk } from "next/font/google";
 import type { ReactNode } from "react";
 import { Encabezado } from "../componentes/Encabezado.tsx";
 import { LlamadoIasmtech } from "../componentes/LlamadoIasmtech.tsx";
+import { Medicion } from "../componentes/Medicion.tsx";
 import { Pie } from "../componentes/Pie.tsx";
 import { NOMBRE_SITIO, SITIO, TIENE_DOMINIO } from "../seo/sitio.ts";
 import "./globals.css";
@@ -32,6 +33,7 @@ export default function DisenoRaiz({ children }: { children: ReactNode }) {
           <LlamadoIasmtech />
         </main>
         <Pie />
+        <Medicion />
       </body>
     </html>
   );

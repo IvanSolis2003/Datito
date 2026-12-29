@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { PAGINAS, RUTAS } from "../seo/paginas.ts";
+import { PAGINAS, RUTAS, RUTAS_INFORMATIVAS } from "../seo/paginas.ts";
 import { urlDe } from "../seo/sitio.ts";
 import { hoyEnChile } from "../utilidades/hoy.ts";
 
@@ -13,5 +13,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: urlDe(ruta),
       ...(PAGINAS[ruta].cambiaCadaDia && { lastModified: hoy }),
     })),
+    ...RUTAS_INFORMATIVAS.map((ruta) => ({ url: urlDe(ruta) })),
   ];
 }

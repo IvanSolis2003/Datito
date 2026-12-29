@@ -7,6 +7,16 @@ export type Ruta =
   | "/feriados"
   | "/dias-habiles";
 
+export type RutaInformativa = "/acerca" | "/metodologia" | "/privacidad" | "/terminos";
+
+export interface PaginaInformativa {
+  nombre: string;
+  titulo: string;
+  descripcion: string;
+  encabezado: string;
+  bajada: string;
+}
+
 export interface Pagina {
   titulo: string;
   descripcion: string;
@@ -84,4 +94,43 @@ export const PAGINAS: Readonly<Record<Ruta, Pagina>> = {
   },
 };
 
+export const INFORMATIVAS: Readonly<Record<RutaInformativa, PaginaInformativa>> = {
+  "/acerca": {
+    nombre: "Acerca de",
+    titulo: "Quién hace Datito y cómo reportar un error",
+    descripcion:
+      "Conoce quién está detrás de Datito, de dónde salen sus datos, por qué es gratis y cómo reportar un error en un cálculo.",
+    encabezado: "Acerca de Datito",
+    bajada: "Quién lo hace, cómo funciona y cómo reportar un error.",
+  },
+  "/metodologia": {
+    nombre: "Metodología",
+    titulo: "Reglas, fuentes y correcciones",
+    descripcion:
+      "Revisa las reglas de cálculo de Datito, los valores legales que usa, sus fuentes y vigencia, y el historial de correcciones.",
+    encabezado: "Cómo calcula Datito",
+    bajada: "Reglas, valores legales, fuentes y correcciones.",
+  },
+  "/privacidad": {
+    nombre: "Privacidad",
+    titulo: "Privacidad: qué datos usa Datito",
+    descripcion:
+      "Qué se procesa en tu navegador, qué registra el hosting y qué mide Datito. Sin cookies y sin enviar tus montos ni resultados.",
+    encabezado: "Tu privacidad en Datito",
+    bajada: "Qué se queda en tu navegador, qué se envía y qué se mide.",
+  },
+  "/terminos": {
+    nombre: "Términos",
+    titulo: "Términos de uso",
+    descripcion:
+      "Condiciones para usar Datito: resultados orientativos, vigencia de los datos, usos permitidos y disponibilidad del sitio.",
+    encabezado: "Términos de uso de Datito",
+    bajada: "Condiciones para usar las herramientas del sitio.",
+  },
+};
+
 export const RUTAS = Object.keys(PAGINAS) as Ruta[];
+export const RUTAS_INFORMATIVAS = Object.keys(INFORMATIVAS) as RutaInformativa[];
+
+export const paginaDe = (ruta: string) =>
+  ({ ...PAGINAS, ...INFORMATIVAS } as Readonly<Record<string, Pagina | PaginaInformativa>>)[ruta] ?? INICIO;

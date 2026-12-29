@@ -1,11 +1,13 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
+import { registrar } from "../analitica/registrar.ts";
 import { ErrorCalculo, type Resultado } from "../calculos/tipos.ts";
 import type { Definicion, Valores } from "../herramientas/tipos.ts";
 import { descargar, descargarEvento, resultadoComoTexto } from "../utilidades/descargas.ts";
 import { Boleta } from "./Boleta.tsx";
 import { CampoFormulario } from "./CampoFormulario.tsx";
+import { ReportarError } from "./ReportarError.tsx";
 
 function resolver(
   definicion: Definicion,
@@ -40,10 +42,17 @@ export function Calculadora({
   const { resultado, error } = resolver(definicion, valores, hoy);
   const { Complemento, evento, accion } = definicion;
 
-  const cambiar = (id: string, valor: string) => {
-    setValores((anteriores) => ({ ...anteriores, [id]: valor }));
+  const usada = useRef(false);
+
+  const actualizar = (siguientes: (anteriores: Valores) => Valores) => {
+    setValores(siguientes);
     setMensaje("");
+    if (!usada.current) registrar("herramienta");
+    usada.current = true;
   };
+
+  const cambiar = (id: string, valor: string) =>
+    actualizar((anteriores) => ({ ...anteriores, [id]: valor }));
 
   const intentar = async (accion: () => void | Promise<void>, exito: string, falla: string) => {
     try {
@@ -59,6 +68,7 @@ export function Calculadora({
       async () => {
         const { crearPdf } = await import("../utilidades/pdf.ts");
         descargar(crearPdf(datos), `${definicion.id}.pdf`);
+        registrar("pdf");
       },
       "Archivo listo.",
       "No se pudo crear el PDF. Copia el detalle.",
@@ -86,10 +96,7 @@ export function Calculadora({
                   <button
                     className="boton boton-alterno"
                     type="button"
-                    onClick={() => {
-                      setValores(accion.aplicar);
-                      setMensaje("");
-                    }}
+                    onClick={() => actualizar(accion.aplicar)}
                   >
                     {accion.texto}
                   </button>
@@ -121,7 +128,10 @@ export function Calculadora({
                       type="button"
                       onClick={() =>
                         intentar(
-                          () => descargarEvento(evento(resultado), resultado.fecha!),
+                          () => {
+                            descargarEvento(evento(resultado), resultado.fecha!);
+                            registrar("recordatorio");
+                          },
                           "Archivo listo.",
                           "No se guardó el archivo.",
                         )
@@ -139,6 +149,7 @@ export function Calculadora({
               )}
             </div>
             <p role="status">{mensaje}</p>
+            <ReportarError ruta={definicion.ruta} />
           </div>
         </div>
       </div>

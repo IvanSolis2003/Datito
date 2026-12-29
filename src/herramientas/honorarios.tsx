@@ -51,6 +51,7 @@ function Comparacion({ valores }: { valores: Valores }) {
 
 const DEFINICION: Definicion = {
   id: "honorarios",
+  ruta: "/honorarios",
   campos: [
     {
       id: "tipo",

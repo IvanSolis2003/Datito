@@ -19,6 +19,7 @@ const UNIDADES: readonly { valor: Unidad; texto: string }[] = [
 
 const definir = (indicadores: Indicadores): Definicion => ({
   id: "convertir-uf",
+  ruta: "/convertir-uf",
   campos: [
     {
       id: "monto",
