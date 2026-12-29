@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && node scripts/cabeceras.ts",
     "lint": "eslint",
     "tipos": "next typegen && tsc --noEmit",
     "test": "node --test \"pruebas/**/*.test.ts\""

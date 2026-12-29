@@ -8,6 +8,7 @@ import { texto, type Definicion } from "./tipos.ts";
 
 const DEFINICION: Definicion = {
   id: "feriados",
+  ruta: "/feriados",
   campos: [
     {
       id: "fecha",

@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { herramientaDe } from "../herramientas/catalogo.ts";
 import { comoJson, datosEstructuradosDe } from "../seo/datos-estructurados.ts";
 import { PAGINAS, type Ruta } from "../seo/paginas.ts";
+import { TituloPagina } from "./TituloPagina.tsx";
 
 export function TituloHerramienta({ ruta }: { ruta: Ruta }) {
   const { encabezado, bajada } = PAGINAS[ruta];
@@ -11,17 +11,7 @@ export function TituloHerramienta({ ruta }: { ruta: Ruta }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: comoJson(datosEstructuradosDe(ruta)) }}
       />
-      <nav aria-label="Ruta de navegación" className="mb-3 text-sm">
-        <ol className="flex flex-wrap gap-x-2">
-          <li>
-            <Link href="/">Inicio</Link>
-          </li>
-          <li aria-hidden="true">/</li>
-          <li aria-current="page">{herramientaDe(ruta).nombre}</li>
-        </ol>
-      </nav>
-      <h1>{encabezado}</h1>
-      <p className="mt-[18px] text-lg">{bajada}</p>
+      <TituloPagina nombre={herramientaDe(ruta).nombre} encabezado={encabezado} bajada={bajada} />
     </>
   );
 }

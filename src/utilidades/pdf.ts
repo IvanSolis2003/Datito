@@ -1,6 +1,7 @@
 import { jsPDF } from "jspdf";
 import { fechaCorta, leerFecha } from "../calculos/fechas.ts";
 import type { Resultado } from "../calculos/tipos.ts";
+import { REGLAS_REVISADAS } from "../datos/normativa.ts";
 import { hoyEnChile } from "./hoy.ts";
 
 type Color = [number, number, number];
@@ -47,7 +48,7 @@ export function crearPdf(resultado: Resultado): Blob {
     resultado.nota,
     `Fuente: ${resultado.fuente}`,
     resultado.enlace,
-    `Calculado el ${fechaCorta(leerFecha(hoyEnChile()))}. Reglas revisadas el 24-12-2026.`,
+    `Calculado el ${fechaCorta(leerFecha(hoyEnChile()))}. Reglas revisadas el ${fechaCorta(leerFecha(REGLAS_REVISADAS))}.`,
     "Resultado orientativo: no reemplaza asesoría laboral, legal ni tributaria.",
   ].join("\n");
   const lineasPie: string[] = estilo("normal", 10, GRIS).splitTextToSize(pie, 170);

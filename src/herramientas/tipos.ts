@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 import type { Resultado } from "../calculos/tipos.ts";
+import type { Ruta } from "../seo/paginas.ts";
 
 export type Valores = Readonly<Record<string, string>>;
 
@@ -26,6 +27,7 @@ export type Campo =
 
 export interface Definicion {
   id: string;
+  ruta: Ruta;
   campos: readonly Campo[];
   nota?: string;
   accion?: { texto: string; aplicar: (valores: Valores) => Valores };

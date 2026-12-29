@@ -13,7 +13,8 @@ export function SelectorFecha({
   hoy,
   estado,
   consultar,
-}: { hoy: string } & Pick<ConsultaIndicadores, "estado" | "consultar">) {
+  alConsultar,
+}: { hoy: string; alConsultar?: () => void } & Pick<ConsultaIndicadores, "estado" | "consultar">) {
   const [fecha, setFecha] = useState(hoy);
   return (
     <form
@@ -22,6 +23,7 @@ export function SelectorFecha({
       onSubmit={(e) => {
         e.preventDefault();
         void consultar(fecha);
+        alConsultar?.();
       }}
     >
       <label className="etiqueta" htmlFor="fecha-indicadores">

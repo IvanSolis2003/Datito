@@ -4,15 +4,16 @@ import { test } from "node:test";
 import { HERRAMIENTAS } from "../src/herramientas/catalogo.ts";
 import { comoJson, datosEstructuradosDe } from "../src/seo/datos-estructurados.ts";
 import { metadatosDe } from "../src/seo/metadatos.ts";
-import { INICIO, PAGINAS, RUTAS } from "../src/seo/paginas.ts";
+import { INFORMATIVAS, INICIO, PAGINAS, RUTAS, RUTAS_INFORMATIVAS } from "../src/seo/paginas.ts";
 
 test("cada herramienta del catálogo tiene página y datos de SEO", () => {
   assert.deepEqual([...RUTAS].sort(), HERRAMIENTAS.map(({ ruta }) => ruta).sort());
-  for (const ruta of RUTAS) assert.ok(existsSync(new URL(`../src/app${ruta}/page.tsx`, import.meta.url)), ruta);
+  for (const ruta of [...RUTAS, ...RUTAS_INFORMATIVAS])
+    assert.ok(existsSync(new URL(`../src/app${ruta}/page.tsx`, import.meta.url)), ruta);
 });
 
 test("títulos, descripciones y encabezados son únicos y de largo razonable", () => {
-  const paginas = [INICIO, ...Object.values(PAGINAS)];
+  const paginas = [INICIO, ...Object.values(PAGINAS), ...Object.values(INFORMATIVAS)];
   for (const campo of ["titulo", "descripcion", "encabezado"] as const) {
     assert.equal(new Set(paginas.map((pagina) => pagina[campo])).size, paginas.length, campo);
   }

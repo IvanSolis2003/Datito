@@ -1,7 +1,8 @@
 import type { ParametroNormativo } from "../calculos/vigencia.ts";
 import { FUENTES } from "./fuentes.ts";
 
-const REVISADO = "2026-12-24";
+export const REGLAS_REVISADAS = "2026-12-24";
+const REVISADO = REGLAS_REVISADAS;
 
 export const NORMATIVA: readonly ParametroNormativo[] = [
   {
